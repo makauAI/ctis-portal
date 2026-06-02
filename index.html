@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ICT / IS Manager Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1628;
+    --ink-soft: #1a2942;
+    --ink-line: #2a3a55;
+    --cream: #f7f2e9;
+    --cream-soft: #ede5d3;
+    --paper: #fbf8f1;
+    --amber: #c89b3c;
+    --amber-soft: #e3b865;
+    --rust: #b8553a;
+    --moss: #5a6e3d;
+    --muted: #8a8578;
+    --shadow: 0 2px 8px rgba(10, 22, 40, 0.06), 0 12px 32px rgba(10, 22, 40, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Manrope', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 400; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  h3 { font-size: 1.35rem; }
+  h4 { font-size: 1.1rem; }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  /* App chrome */
+  .app-header {
+    background: var(--ink);
+    color: var(--cream);
+    border-bottom: 1px solid var(--ink-line);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .brand small {
+    color: var(--amber-soft);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .header-meta > div { display: flex; flex-direction: column; align-items: flex-end; }
+  .header-meta .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .header-meta .value { font-weight: 500; color: var(--cream); }
+  .timer { color: var(--amber-soft); font-variant-numeric: tabular-nums; }
+  .timer.warning { color: var(--rust); }
+
+  /* Main canvas */
+  main {
+    flex: 1;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: center;
+  }
+  .stage {
+    width: 100%;
+    max-width: 920px;
+  }
+
+  /* Welcome */
+  .welcome { text-align: left; }
+  .welcome h1 { margin-bottom: 0.5rem; }
+  .welcome .subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 2.5rem; }
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (max-width: 720px) { .welcome-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .briefing {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2rem;
+    border-radius: 2px;
+    position: relative;
+  }
+  .briefing::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 2.5rem; height: 2.5rem;
+    border-top: 2px solid var(--amber);
+    border-left: 2px solid var(--amber);
+  }
+  .briefing h3 { color: var(--cream); margin-bottom: 1rem; }
+  .briefing ul { list-style: none; }
+  .briefing li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--ink-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+  .briefing li:last-child { border-bottom: none; }
+  .briefing li strong { color: var(--amber-soft); font-weight: 500; }
+
+  /* Forms */
+  .form-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  input[type="text"], input[type="email"], textarea, select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--ink-line);
+    border-radius: 2px;
+    background: var(--paper);
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.12);
+  }
+  textarea { resize: vertical; min-height: 200px; line-height: 1.65; }
+  .consent {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 2px;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+  }
+  .consent input { margin-top: 0.25rem; }
+  .consent label { text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; font-weight: 400; font-size: 0.88rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.75rem;
+    background: var(--ink);
+    color: var(--cream);
+    border: 1px solid var(--ink);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    border-radius: 2px;
+  }
+  .btn:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink-line); }
+  .btn-secondary:hover:not(:disabled) { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .btn-ghost { background: transparent; color: var(--muted); border-color: transparent; }
+  .btn-ghost:hover:not(:disabled) { color: var(--ink); background: var(--cream); }
+  .btn-amber { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .btn-amber:hover:not(:disabled) { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* Section intro */
+  .section-intro { text-align: left; padding: 2rem 0; }
+  .section-marker { font-family: 'Fraunces', serif; font-size: 4rem; color: var(--amber); line-height: 1; font-weight: 400; }
+  .section-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .stat .num { font-family: 'Fraunces', serif; font-size: 2.5rem; line-height: 1; color: var(--ink); font-weight: 400; }
+  .stat .lbl { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; font-weight: 500; }
+
+  /* Question screen */
+  .question-layout {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .question-layout { grid-template-columns: 1fr; } }
+  .question-card {
+    background: var(--paper);
+  }
+  .question-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--ink-line);
+    font-size: 0.85rem;
+  }
+  .q-section-name { color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.78rem; }
+  .q-counter { font-family: 'Fraunces', serif; color: var(--ink); }
+  .q-counter strong { color: var(--amber); font-weight: 500; }
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .question-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 1rem 0 2rem;
+    font-weight: 400;
+  }
+
+  /* Answer area */
+  .answer-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .answer-tab {
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .answer-tab.active { color: var(--ink); border-bottom-color: var(--amber); }
+  .answer-tab:hover:not(.active) { color: var(--ink); }
+  .answer-panel { display: none; padding-top: 1rem; }
+  .answer-panel.active { display: block; }
+
+  /* Drawing canvas */
+  .canvas-wrap {
+    border: 1px solid var(--ink-line);
+    border-radius: 2px;
+    overflow: hidden;
+    background: white;
+  }
+  .canvas-toolbar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    background: var(--ink);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--cream);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    border-radius: 2px;
+    transition: all 0.1s;
+  }
+  .tool-btn:hover { background: var(--ink-soft); }
+  .tool-btn.active { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .tool-btn svg { width: 18px; height: 18px; }
+  .tool-divider { width: 1px; height: 24px; background: var(--ink-line); margin: 0 0.5rem; }
+  .color-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    margin: 0 2px;
+  }
+  .color-swatch.active { border-color: var(--cream); }
+
+  #drawing-canvas {
+    display: block;
+    width: 100%;
+    height: 480px;
+    cursor: crosshair;
+    background-image:
+      linear-gradient(to right, rgba(10,22,40,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10,22,40,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .canvas-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* Question nav sidebar */
+  .q-nav { position: sticky; top: 1rem; }
+  .q-nav h4 { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; font-weight: 500; font-family: 'Manrope', sans-serif; }
+  .q-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .q-nav-btn {
+    aspect-ratio: 1;
+    background: var(--cream);
+    border: 1px solid var(--ink-line);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 2px;
+    position: relative;
+    transition: all 0.1s;
+  }
+  .q-nav-btn:hover { border-color: var(--amber); }
+  .q-nav-btn.current { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .q-nav-btn.answered { background: var(--moss); color: var(--cream); border-color: var(--moss); }
+  .q-nav-btn.answered.current { background: var(--ink); }
+  .q-nav-btn.diagram::after {
+    content: '◇';
+    position: absolute;
+    top: 2px; right: 4px;
+    font-size: 0.65rem;
+    color: var(--amber);
+  }
+
+  /* Nav controls */
+  .nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  /* Review screen */
+  .review-grid { display: grid; gap: 1rem; margin: 2rem 0; }
+  .review-item {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--ink-line);
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+  }
+  .review-item .review-section { font-weight: 500; }
+  .review-item .review-stats { color: var(--muted); font-size: 0.88rem; }
+  .progress-bar {
+    height: 4px;
+    background: var(--cream-soft);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  .progress-fill { height: 100%; background: var(--moss); transition: width 0.3s; }
+
+  /* Submitted screen */
+  .submitted-card {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .submitted-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--amber);
+  }
+  .submitted-card h1 { color: var(--cream); margin-bottom: 1rem; }
+  .submitted-card p { color: var(--cream-soft); margin-bottom: 0.5rem; }
+  .submitted-card .download-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,22,40,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 2rem;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--paper);
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+  }
+  .modal h3 { margin-bottom: 1rem; }
+  .modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 2rem; }
+
+  /* Footer */
+  footer {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--cream-soft);
+  }
+
+  /* Loading */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: var(--muted);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+  }
+
+  .text-amber { color: var(--amber); }
+  .mt-1 { margin-top: 0.5rem; } .mt-2 { margin-top: 1rem; } .mt-3 { margin-top: 1.5rem; } .mt-4 { margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<header class="app-header" id="app-header" style="display:none;">
+  <div class="brand">
+    ICT/IS Manager Assessment
+    <small id="header-section">Section</small>
+  </div>
+  <div class="header-meta">
+    <div>
+      <span class="label">Candidate</span>
+      <span class="value" id="header-name">—</span>
+    </div>
+    <div>
+      <span class="label">Time Remaining</span>
+      <span class="value timer" id="header-timer">—</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <div class="loading">Loading question bank...</div>
+  </div>
+</main>
+
+<footer>
+  Self-hosted competency assessment · Built for ICT/IS hiring panels
+</footer>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal">
+    <h3 id="modal-title">Confirm</h3>
+    <p id="modal-body">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn" id="modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  bank: null,
+  candidate: { name: '', email: '', role: '' },
+  startTime: null,
+  endTime: null,
+  selectedSections: [],   // array of section objects with their 10 selected questions
+  currentSectionIdx: 0,
+  currentQuestionIdx: 0,
+  screen: 'welcome',
+  answerMode: 'text',
+  timerInterval: null
+};
+
+// ============================================================
+// LOAD QUESTION BANK
+// ============================================================
+async function loadBank() {
+  try {
+    const res = await fetch('questions.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    state.bank = await res.json();
+    render();
+  } catch (e) {
+    document.getElementById('stage').innerHTML = `
+      <div class="welcome">
+        <h1>Unable to load question bank</h1>
+        <p class="subtitle">Make sure <code>questions.json</code> is in the same folder as this page.</p>
+        <p class="mt-2"><small>${e.message}</small></p>
+      </div>`;
+  }
+}
+
+// ============================================================
+// RANDOM SELECTION LOGIC
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function selectQuestionsForSection(section, cfg) {
+  const diagrams = section.questions.filter(q => q.requiresDiagram);
+  const nonDiagrams = section.questions.filter(q => !q.requiresDiagram);
+  const needDiagrams = Math.min(cfg.minDiagramQuestions, diagrams.length);
+  const needOthers = cfg.questionsPerSection - needDiagrams;
+
+  const picked = [
+    ...shuffle(diagrams).slice(0, needDiagrams),
+    ...shuffle(nonDiagrams).slice(0, needOthers)
+  ];
+
+  return shuffle(picked).map(q => ({
+    ...q,
+    textAnswer: '',
+    diagramData: null,   // PNG dataURL
+    diagramObjects: null // JSON of drawing primitives for re-edit
+  }));
+}
+
+function initAssessment() {
+  state.selectedSections = state.bank.sections.map(s => ({
+    id: s.id,
+    name: s.name,
+    description: s.description,
+    questions: selectQuestionsForSection(s, state.bank.config)
+  }));
+  state.startTime = new Date().toISOString();
+  startTimer();
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  const totalMs = state.bank.config.totalTimeMinutes * 60 * 1000;
+  const endAt = Date.now() + totalMs;
+  state.timerInterval = setInterval(() => {
+    const remaining = endAt - Date.now();
+    if (remaining <= 0) {
+      clearInterval(state.timerInterval);
+      document.getElementById('header-timer').textContent = '00:00';
+      submitAssessment(true);
+      return;
+    }
+    const mins = Math.floor(remaining / 60000);
+    const secs = Math.floor((remaining % 60000) / 1000);
+    const txt = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+    const el = document.getElementById('header-timer');
+    if (el) {
+      el.textContent = txt;
+      if (mins < state.bank.config.warnAtMinutesRemaining) el.classList.add('warning');
+    }
+  }, 1000);
+}
+
+// ============================================================
+// SCREEN ROUTER
+// ============================================================
+function render() {
+  const stage = document.getElementById('stage');
+  const header = document.getElementById('app-header');
+
+  if (state.screen === 'welcome') {
+    header.style.display = 'none';
+    stage.innerHTML = renderWelcome();
+  } else if (state.screen === 'section-intro') {
+    header.style.display = 'flex';
+    updateHeader();
+    stage.innerHTML = renderSectionIntro();
+  } else if (state.screen === 'question') {
+    header.style.display = 'flex';
+    updateHeader();
+    stage.innerHTML = renderQuestion();
+    initCanvasIfNeeded();
+  } else if (state.screen === 'review') {
+    header.style.display = 'flex';
+    updateHeader();
+    stage.innerHTML = renderReview();
+  } else if (state.screen === 'submitted') {
+    if (state.timerInterval) clearInterval(state.timerInterval);
+    header.style.display = 'none';
+    stage.innerHTML = renderSubmitted();
+  }
+}
+
+function updateHeader() {
+  document.getElementById('header-name').textContent = state.candidate.name || '—';
+  const sec = state.selectedSections[state.currentSectionIdx];
+  document.getElementById('header-section').textContent = sec ? sec.name : '';
+}
+
+// ============================================================
+// WELCOME
+// ============================================================
+function renderWelcome() {
+  const cfg = state.bank.config;
+  return `
+    <div class="welcome">
+      <div class="eyebrow">${cfg.subtitle}</div>
+      <h1>${cfg.title}</h1>
+      <p class="subtitle">A structured competency assessment covering ${state.bank.sections.length} focus areas of senior ICT and information security leadership.</p>
+
+      <div class="welcome-grid">
+        <div>
+          <div class="form-group">
+            <label for="cand-name">Full name</label>
+            <input type="text" id="cand-name" placeholder="Surname, given names" />
+          </div>
+          <div class="form-group">
+            <label for="cand-email">Email</label>
+            <input type="email" id="cand-email" placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="cand-role">Position applied for</label>
+            <input type="text" id="cand-role" placeholder="e.g. Group ICT Security Manager" />
+          </div>
+
+          <div class="consent">
+            <input type="checkbox" id="cand-consent" />
+            <label for="cand-consent">I confirm that this assessment will be completed by me without external assistance, and consent to my responses being stored and reviewed by the hiring panel.</label>
+          </div>
+
+          <button class="btn btn-amber" onclick="startAssessment()">Begin Assessment →</button>
+        </div>
+
+        <div class="briefing">
+          <h3>What to expect</h3>
+          <ul>
+            <li>Focus areas <strong>${state.bank.sections.length}</strong></li>
+            <li>Questions per area <strong>${cfg.questionsPerSection}</strong></li>
+            <li>Total questions <strong>${state.bank.sections.length * cfg.questionsPerSection}</strong></li>
+            <li>Diagram questions <strong>≥ ${cfg.minDiagramQuestions} per area</strong></li>
+            <li>Time allocation <strong>${cfg.totalTimeMinutes} minutes</strong></li>
+            <li>Questions presented <strong>Randomly</strong></li>
+          </ul>
+          <p class="mt-3" style="font-size:0.85rem; color: var(--cream-soft); font-style: italic;">
+            On submission you will download your completed assessment as a single file and email it to the hiring panel. There is no server.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function startAssessment() {
+  const name = document.getElementById('cand-name').value.trim();
+  const email = document.getElementById('cand-email').value.trim();
+  const role = document.getElementById('cand-role').value.trim();
+  const consent = document.getElementById('cand-consent').checked;
+
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  if (!email.includes('@')) { alert('Please enter a valid email.'); return; }
+  if (!consent) { alert('Please confirm the consent statement.'); return; }
+
+  state.candidate = { name, email, role };
+  initAssessment();
+  state.screen = 'section-intro';
+  render();
+}
+
+// ============================================================
+// SECTION INTRO
+// ============================================================
+function renderSectionIntro() {
+  const sec = state.selectedSections[state.currentSectionIdx];
+  const diagramCount = sec.questions.filter(q => q.requiresDiagram).length;
+  const num = String(state.currentSectionIdx + 1).padStart(2, '0');
+
+  return `
+    <div class="section-intro">
+      <div class="section-marker">${num}</div>
+      <div class="eyebrow mt-2">Section ${state.currentSectionIdx + 1} of ${state.selectedSections.length}</div>
+      <h1>${sec.name}</h1>
+      <p class="subtitle">${sec.description}</p>
+
+      <div class="section-stats">
+        <div class="stat">
+          <div class="num">${sec.questions.length}</div>
+          <div class="lbl">Questions</div>
+        </div>
+        <div class="stat">
+          <div class="num">${diagramCount}</div>
+          <div class="lbl">Require diagrams</div>
+        </div>
+        <div class="stat">
+          <div class="num">~${Math.round(state.bank.config.totalTimeMinutes / state.selectedSections.length)}m</div>
+          <div class="lbl">Suggested time</div>
+        </div>
+      </div>
+
+      <button class="btn btn-amber" onclick="beginSection()">Begin section →</button>
+    </div>
+  `;
+}
+
+function beginSection() {
+  state.currentQuestionIdx = 0;
+  state.screen = 'question';
+  render();
+}
+
+// ============================================================
+// QUESTION SCREEN
+// ============================================================
+function renderQuestion() {
+  const sec = state.selectedSections[state.currentSectionIdx];
+  const q = sec.questions[state.currentQuestionIdx];
+  state.answerMode = q.requiresDiagram ? 'diagram' : 'text';
+
+  return `
+    <div class="question-layout">
+      <div class="question-card">
+        <div class="question-meta">
+          <span class="q-section-name">${sec.name}</span>
+          <span class="q-counter">Question <strong>${state.currentQuestionIdx + 1}</strong> of ${sec.questions.length}</span>
+        </div>
+
+        ${q.requiresDiagram ? '<span class="badge">◇ Diagram required</span>' : ''}
+        <p class="question-text">${q.text}</p>
+
+        <div class="answer-tabs">
+          ${q.requiresDiagram ? `
+            <button class="answer-tab ${state.answerMode === 'diagram' ? 'active' : ''}" onclick="switchMode('diagram')">Diagram</button>
+            <button class="answer-tab ${state.answerMode === 'text' ? 'active' : ''}" onclick="switchMode('text')">Supporting notes</button>
+          ` : `
+            <button class="answer-tab active">Written response</button>
+          `}
+        </div>
+
+        <div class="answer-panel ${state.answerMode === 'text' ? 'active' : ''}" id="panel-text">
+          <textarea id="text-answer" placeholder="Type your response here..." oninput="saveTextAnswer()">${q.textAnswer || ''}</textarea>
+          <p class="canvas-hint">Your response is saved automatically as you type.</p>
+        </div>
+
+        <div class="answer-panel ${state.answerMode === 'diagram' ? 'active' : ''}" id="panel-diagram">
+          <div class="canvas-wrap">
+            <div class="canvas-toolbar">
+              <button class="tool-btn active" data-tool="pen" title="Pen">${ICONS.pen}</button>
+              <button class="tool-btn" data-tool="line" title="Line">${ICONS.line}</button>
+              <button class="tool-btn" data-tool="arrow" title="Arrow">${ICONS.arrow}</button>
+              <button class="tool-btn" data-tool="rect" title="Rectangle">${ICONS.rect}</button>
+              <button class="tool-btn" data-tool="ellipse" title="Ellipse">${ICONS.ellipse}</button>
+              <button class="tool-btn" data-tool="text" title="Text">${ICONS.text}</button>
+              <button class="tool-btn" data-tool="eraser" title="Eraser">${ICONS.eraser}</button>
+              <div class="tool-divider"></div>
+              <div class="color-swatch active" data-color="#0a1628" style="background: #0a1628"></div>
+              <div class="color-swatch" data-color="#b8553a" style="background: #b8553a"></div>
+              <div class="color-swatch" data-color="#5a6e3d" style="background: #5a6e3d"></div>
+              <div class="color-swatch" data-color="#c89b3c" style="background: #c89b3c"></div>
+              <div class="color-swatch" data-color="#3a5f8a" style="background: #3a5f8a"></div>
+              <div class="tool-divider"></div>
+              <button class="tool-btn" onclick="canvasUndo()" title="Undo">${ICONS.undo}</button>
+              <button class="tool-btn" onclick="canvasClear()" title="Clear all">${ICONS.trash}</button>
+            </div>
+            <canvas id="drawing-canvas"></canvas>
+          </div>
+          <p class="canvas-hint">Click and drag to draw. For text, click the canvas where the label should start.</p>
+        </div>
+
+        <div class="nav-controls">
+          <button class="btn btn-secondary" onclick="prevQuestion()" ${state.currentSectionIdx === 0 && state.currentQuestionIdx === 0 ? 'disabled' : ''}>← Previous</button>
+          <button class="btn" onclick="nextQuestion()">${isLastQuestionOfLastSection() ? 'Review answers →' : 'Next →'}</button>
+        </div>
+      </div>
+
+      <aside class="q-nav">
+        <h4>This section</h4>
+        <div class="q-nav-grid">
+          ${sec.questions.map((qq, i) => `
+            <button class="q-nav-btn ${i === state.currentQuestionIdx ? 'current' : ''} ${isAnswered(qq) ? 'answered' : ''} ${qq.requiresDiagram ? 'diagram' : ''}" onclick="jumpToQuestion(${i})">${i + 1}</button>
+          `).join('')}
+        </div>
+        <h4>All sections</h4>
+        ${state.selectedSections.map((s, i) => `
+          <button class="btn btn-ghost" style="display:block; width:100%; text-align:left; padding: 0.4rem 0.5rem; font-size: 0.78rem; ${i === state.currentSectionIdx ? 'color: var(--ink); font-weight: 600;' : ''}" onclick="jumpToSection(${i})">
+            ${String(i + 1).padStart(2, '0')} ${s.name}
+          </button>
+        `).join('')}
+      </aside>
+    </div>
+  `;
+}
+
+function isAnswered(q) {
+  if (q.requiresDiagram) return !!q.diagramData;
+  return q.textAnswer && q.textAnswer.trim().length >= 10;
+}
+
+function isLastQuestionOfLastSection() {
+  return state.currentSectionIdx === state.selectedSections.length - 1 &&
+         state.currentQuestionIdx === state.selectedSections[state.currentSectionIdx].questions.length - 1;
+}
+
+function switchMode(mode) {
+  state.answerMode = mode;
+  document.getElementById('panel-text').classList.toggle('active', mode === 'text');
+  document.getElementById('panel-diagram').classList.toggle('active', mode === 'diagram');
+  document.querySelectorAll('.answer-tab').forEach(t => {
+    t.classList.toggle('active',
+      (mode === 'text' && t.textContent.includes('notes')) ||
+      (mode === 'text' && t.textContent.includes('Written')) ||
+      (mode === 'diagram' && t.textContent === 'Diagram'));
+  });
+  if (mode === 'diagram') initCanvasIfNeeded();
+}
+
+function saveTextAnswer() {
+  const q = state.selectedSections[state.currentSectionIdx].questions[state.currentQuestionIdx];
+  q.textAnswer = document.getElementById('text-answer').value;
+}
+
+function saveCurrentAnswer() {
+  if (document.getElementById('text-answer')) saveTextAnswer();
+  if (canvas) saveCanvasToQuestion();
+}
+
+function prevQuestion() {
+  saveCurrentAnswer();
+  if (state.currentQuestionIdx > 0) {
+    state.currentQuestionIdx--;
+  } else if (state.currentSectionIdx > 0) {
+    state.currentSectionIdx--;
+    state.currentQuestionIdx = state.selectedSections[state.currentSectionIdx].questions.length - 1;
+  }
+  render();
+}
+
+function nextQuestion() {
+  saveCurrentAnswer();
+  const sec = state.selectedSections[state.currentSectionIdx];
+  if (state.currentQuestionIdx < sec.questions.length - 1) {
+    state.currentQuestionIdx++;
+    render();
+  } else if (state.currentSectionIdx < state.selectedSections.length - 1) {
+    state.currentSectionIdx++;
+    state.currentQuestionIdx = 0;
+    state.screen = 'section-intro';
+    render();
+  } else {
+    state.screen = 'review';
+    render();
+  }
+}
+
+function jumpToQuestion(i) {
+  saveCurrentAnswer();
+  state.currentQuestionIdx = i;
+  render();
+}
+
+function jumpToSection(i) {
+  saveCurrentAnswer();
+  state.currentSectionIdx = i;
+  state.currentQuestionIdx = 0;
+  render();
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+function renderReview() {
+  const items = state.selectedSections.map((s, i) => {
+    const answered = s.questions.filter(isAnswered).length;
+    const pct = (answered / s.questions.length) * 100;
+    return `
+      <div class="review-item">
+        <div style="flex: 1;">
+          <div class="review-section">${String(i + 1).padStart(2, '0')} · ${s.name}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="review-stats">${answered} / ${s.questions.length} <button class="btn btn-ghost" style="margin-left: 1rem; padding: 0.4rem 0.8rem;" onclick="jumpBackTo(${i})">Review</button></div>
+      </div>
+    `;
+  }).join('');
+
+  const totalQ = state.selectedSections.reduce((sum, s) => sum + s.questions.length, 0);
+  const totalA = state.selectedSections.reduce((sum, s) => sum + s.questions.filter(isAnswered).length, 0);
+
+  return `
+    <div class="welcome">
+      <div class="eyebrow">Final step</div>
+      <h1>Review &amp; submit</h1>
+      <p class="subtitle">You have answered <strong>${totalA} of ${totalQ}</strong> questions. You can revisit any section before submitting.</p>
+
+      <div class="review-grid">${items}</div>
+
+      <div class="nav-controls" style="border-top: none; padding-top: 0;">
+        <button class="btn btn-secondary" onclick="jumpBackTo(${state.selectedSections.length - 1})">← Continue answering</button>
+        <button class="btn btn-amber" onclick="confirmSubmit()">Submit assessment</button>
+      </div>
+    </div>
+  `;
+}
+
+function jumpBackTo(sectionIdx) {
+  state.currentSectionIdx = sectionIdx;
+  state.currentQuestionIdx = 0;
+  state.screen = 'question';
+  render();
+}
+
+function confirmSubmit() {
+  showModal(
+    'Submit your assessment?',
+    'Once submitted you cannot change your answers. Make sure you have completed everything you intend to before continuing.',
+    () => submitAssessment(false)
+  );
+}
+
+// ============================================================
+// SUBMISSION
+// ============================================================
+function submitAssessment(timedOut) {
+  state.endTime = new Date().toISOString();
+  state.timedOut = timedOut;
+  state.screen = 'submitted';
+  render();
+}
+
+function renderSubmitted() {
+  const reportHtml = buildReportHtml();
+  const reportJson = buildReportJson();
+
+  window._lastReportHtml = reportHtml;
+  window._lastReportJson = reportJson;
+
+  const dur = Math.round((new Date(state.endTime) - new Date(state.startTime)) / 60000);
+
+  return `
+    <div class="submitted-card">
+      <div class="eyebrow" style="color: var(--amber-soft);">${state.timedOut ? 'Time elapsed' : 'Submission complete'}</div>
+      <h1>Thank you, ${state.candidate.name.split(' ')[0]}</h1>
+      <p>Your assessment has been packaged for the hiring panel.</p>
+      <p style="font-size:0.88rem; opacity: 0.7;">Duration: ${dur} minutes · Submitted ${new Date(state.endTime).toLocaleString()}</p>
+
+      <div class="download-row">
+        <button class="btn btn-amber" onclick="downloadReport('html')">↓ Download report (HTML)</button>
+        <button class="btn btn-secondary" style="background: transparent; color: var(--cream); border-color: var(--ink-line);" onclick="downloadReport('json')">↓ Download data (JSON)</button>
+      </div>
+
+      <p style="margin-top: 2.5rem; font-size: 0.88rem; opacity: 0.75; max-width: 460px; margin-left: auto; margin-right: auto;">
+        <strong style="color: var(--amber-soft);">Next step:</strong> email <em>both</em> downloaded files as attachments to the hiring panel using the address you were given. Do not close this tab until you have done so.
+      </p>
+    </div>
+  `;
+}
+
+// ============================================================
+// REPORT GENERATION
+// ============================================================
+function buildReportJson() {
+  return JSON.stringify({
+    schema: 'ictis-assessment-v1',
+    candidate: state.candidate,
+    startTime: state.startTime,
+    endTime: state.endTime,
+    timedOut: !!state.timedOut,
+    config: state.bank.config,
+    sections: state.selectedSections.map(s => ({
+      id: s.id,
+      name: s.name,
+      questions: s.questions.map(q => ({
+        id: q.id,
+        text: q.text,
+        requiresDiagram: q.requiresDiagram,
+        textAnswer: q.textAnswer || '',
+        diagramData: q.diagramData || null
+      }))
+    }))
+  }, null, 2);
+}
+
+function buildReportHtml() {
+  const css = `
+    body { font-family: Georgia, serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #0a1628; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #c89b3c; padding-bottom: 0.5rem; }
+    h2 { color: #c89b3c; margin-top: 2.5rem; padding-bottom: 0.25rem; border-bottom: 1px solid #ccc; }
+    .meta { background: #f7f2e9; padding: 1rem; border-left: 3px solid #c89b3c; margin: 1rem 0; font-size: 0.9rem; }
+    .q { margin: 2rem 0; page-break-inside: avoid; }
+    .q-num { color: #888; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .q-text { font-weight: bold; margin: 0.5rem 0 1rem; font-size: 1.05rem; }
+    .answer { background: #fbf8f1; padding: 1rem 1.25rem; border-left: 3px solid #5a6e3d; white-space: pre-wrap; font-family: 'Helvetica', sans-serif; font-size: 0.95rem; }
+    .answer.empty { color: #999; font-style: italic; }
+    .diagram-img { max-width: 100%; border: 1px solid #ccc; margin-top: 0.5rem; }
+    .badge { display: inline-block; background: #c89b3c; color: white; padding: 2px 8px; font-size: 0.7rem; border-radius: 2px; font-family: sans-serif; letter-spacing: 0.05em; }
+    @media print { body { margin: 1cm; } .q { page-break-inside: avoid; } }
+  `;
+
+  const meta = `
+    <div class="meta">
+      <strong>Candidate:</strong> ${escapeHtml(state.candidate.name)}<br/>
+      <strong>Email:</strong> ${escapeHtml(state.candidate.email)}<br/>
+      <strong>Position:</strong> ${escapeHtml(state.candidate.role || '—')}<br/>
+      <strong>Started:</strong> ${new Date(state.startTime).toLocaleString()}<br/>
+      <strong>Submitted:</strong> ${new Date(state.endTime).toLocaleString()}<br/>
+      <strong>Duration:</strong> ${Math.round((new Date(state.endTime) - new Date(state.startTime)) / 60000)} minutes${state.timedOut ? ' (time elapsed)' : ''}
+    </div>
+  `;
+
+  const sections = state.selectedSections.map((s, si) => {
+    const qs = s.questions.map((q, qi) => {
+      const answer = q.textAnswer && q.textAnswer.trim()
+        ? `<div class="answer">${escapeHtml(q.textAnswer)}</div>`
+        : `<div class="answer empty">No written response provided.</div>`;
+      const diagram = q.diagramData
+        ? `<img class="diagram-img" src="${q.diagramData}" alt="Diagram for question ${q.id}" />`
+        : (q.requiresDiagram ? `<div class="answer empty">No diagram submitted.</div>` : '');
+      return `
+        <div class="q">
+          <div class="q-num">Question ${si + 1}.${qi + 1} · ${q.id}${q.requiresDiagram ? ' &nbsp; <span class="badge">DIAGRAM</span>' : ''}</div>
+          <div class="q-text">${escapeHtml(q.text)}</div>
+          ${answer}
+          ${diagram}
+        </div>
+      `;
+    }).join('');
+    return `<section><h2>${si + 1}. ${escapeHtml(s.name)}</h2>${qs}</section>`;
+  }).join('');
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Assessment Report — ${escapeHtml(state.candidate.name)}</title><style>${css}</style></head>
+<body>
+<h1>${escapeHtml(state.bank.config.title)}</h1>
+${meta}
+${sections}
+</body></html>`;
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function downloadReport(kind) {
+  const safeName = state.candidate.name.replace(/[^a-z0-9]+/gi, '_');
+  const ts = new Date().toISOString().slice(0, 10);
+  if (kind === 'html') {
+    downloadBlob(window._lastReportHtml, `Assessment_${safeName}_${ts}.html`, 'text/html');
+  } else {
+    downloadBlob(window._lastReportJson, `Assessment_${safeName}_${ts}.json`, 'application/json');
+  }
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function showModal(title, body, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  document.getElementById('modal-bg').classList.add('show');
+  document.getElementById('modal-confirm').onclick = () => { closeModal(); onConfirm(); };
+}
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('show');
+}
+
+// ============================================================
+// CANVAS DRAWING ENGINE
+// ============================================================
+const ICONS = {
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3l5 5L8 21H3v-5L16 3z"/></svg>',
+  line: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/><polyline points="12 4 20 4 20 12"/></svg>',
+  rect: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12"/></svg>',
+  ellipse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg>',
+  text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
+  eraser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l8-8 8 8H3z"/><path d="M11 13l5-5 5 5-5 5"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 7 3 13 9 13"/><path d="M3 13a9 9 0 1 0 3-7"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+};
+
+let canvas = null, ctx = null;
+let drawingState = {
+  tool: 'pen',
+  color: '#0a1628',
+  width: 2,
+  shapes: [],
+  isDrawing: false,
+  current: null,
+  startX: 0,
+  startY: 0
+};
+
+function initCanvasIfNeeded() {
+  const el = document.getElementById('drawing-canvas');
+  if (!el) return;
+  canvas = el;
+  // Set actual pixel dimensions for sharp drawing
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * 2;
+  canvas.height = rect.height * 2;
+  ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Restore previous shapes for this question
+  const q = state.selectedSections[state.currentSectionIdx].questions[state.currentQuestionIdx];
+  drawingState.shapes = q.diagramObjects ? JSON.parse(JSON.stringify(q.diagramObjects)) : [];
+  drawingState.tool = 'pen';
+  drawingState.color = '#0a1628';
+  redrawCanvas();
+
+  // Tool buttons
+  document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+    btn.onclick = () => {
+      drawingState.tool = btn.dataset.tool;
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      canvas.style.cursor = drawingState.tool === 'text' ? 'text' : 'crosshair';
+    };
+  });
+  document.querySelectorAll('.color-swatch').forEach(sw => {
+    sw.onclick = () => {
+      drawingState.color = sw.dataset.color;
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+    };
+  });
+
+  // Mouse and touch
+  canvas.addEventListener('mousedown', onCanvasDown);
+  canvas.addEventListener('mousemove', onCanvasMove);
+  canvas.addEventListener('mouseup', onCanvasUp);
+  canvas.addEventListener('mouseleave', onCanvasUp);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); onCanvasDown(touchToMouse(e)); });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); onCanvasMove(touchToMouse(e)); });
+  canvas.addEventListener('touchend', e => { e.preventDefault(); onCanvasUp(); });
+}
+
+function touchToMouse(e) {
+  const t = e.touches[0] || e.changedTouches[0];
+  return { offsetX: t.clientX - canvas.getBoundingClientRect().left, offsetY: t.clientY - canvas.getBoundingClientRect().top };
+}
+
+function onCanvasDown(e) {
+  const x = e.offsetX, y = e.offsetY;
+  drawingState.startX = x;
+  drawingState.startY = y;
+  drawingState.isDrawing = true;
+
+  if (drawingState.tool === 'pen') {
+    drawingState.current = { type: 'path', points: [{x, y}], color: drawingState.color, width: drawingState.width };
+  } else if (drawingState.tool === 'eraser') {
+    drawingState.current = { type: 'path', points: [{x, y}], color: 'white', width: 12 };
+  } else if (drawingState.tool === 'text') {
+    const txt = prompt('Enter text:');
+    drawingState.isDrawing = false;
+    if (txt) {
+      drawingState.shapes.push({ type: 'text', x, y, text: txt, color: drawingState.color, fontSize: 14 });
+      redrawCanvas();
+    }
+    return;
+  } else {
+    drawingState.current = { type: drawingState.tool, x1: x, y1: y, x2: x, y2: y, color: drawingState.color, width: drawingState.width };
+  }
+}
+
+function onCanvasMove(e) {
+  if (!drawingState.isDrawing || !drawingState.current) return;
+  const x = e.offsetX, y = e.offsetY;
+
+  if (drawingState.current.type === 'path') {
+    drawingState.current.points.push({x, y});
+  } else {
+    drawingState.current.x2 = x;
+    drawingState.current.y2 = y;
+  }
+  redrawCanvas(drawingState.current);
+}
+
+function onCanvasUp() {
+  if (!drawingState.isDrawing || !drawingState.current) return;
+  drawingState.shapes.push(drawingState.current);
+  drawingState.current = null;
+  drawingState.isDrawing = false;
+  redrawCanvas();
+  saveCanvasToQuestion();
+}
+
+function redrawCanvas(ghost) {
+  if (!ctx) return;
+  const w = canvas.width / 2, h = canvas.height / 2;
+  ctx.clearRect(0, 0, w, h);
+  const all = ghost ? [...drawingState.shapes, ghost] : drawingState.shapes;
+  for (const s of all) drawShape(s);
+}
+
+function drawShape(s) {
+  ctx.strokeStyle = s.color;
+  ctx.fillStyle = s.color;
+  ctx.lineWidth = s.width || 2;
+
+  if (s.type === 'path') {
+    ctx.beginPath();
+    for (let i = 0; i < s.points.length; i++) {
+      const p = s.points[i];
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  } else if (s.type === 'rect') {
+    ctx.strokeRect(s.x1, s.y1, s.x2 - s.x1, s.y2 - s.y1);
+  } else if (s.type === 'ellipse') {
+    ctx.beginPath();
+    const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+    const rx = Math.abs(s.x2 - s.x1) / 2, ry = Math.abs(s.y2 - s.y1) / 2;
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  } else if (s.type === 'line' || s.type === 'arrow') {
+    ctx.beginPath();
+    ctx.moveTo(s.x1, s.y1);
+    ctx.lineTo(s.x2, s.y2);
+    ctx.stroke();
+    if (s.type === 'arrow') drawArrowHead(s.x1, s.y1, s.x2, s.y2, s.color);
+  } else if (s.type === 'text') {
+    ctx.font = `${s.fontSize || 14}px Manrope, sans-serif`;
+    ctx.fillText(s.text, s.x, s.y);
+  }
+}
+
+function drawArrowHead(x1, y1, x2, y2, color) {
+  const headLen = 12;
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 7), y2 - headLen * Math.sin(angle - Math.PI / 7));
+  ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 7), y2 - headLen * Math.sin(angle + Math.PI / 7));
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function canvasUndo() {
+  drawingState.shapes.pop();
+  redrawCanvas();
+  saveCanvasToQuestion();
+}
+
+function canvasClear() {
+  if (drawingState.shapes.length === 0) return;
+  if (!confirm('Clear the entire diagram?')) return;
+  drawingState.shapes = [];
+  redrawCanvas();
+  saveCanvasToQuestion();
+}
+
+function saveCanvasToQuestion() {
+  if (!canvas) return;
+  const q = state.selectedSections[state.currentSectionIdx].questions[state.currentQuestionIdx];
+  q.diagramObjects = drawingState.shapes;
+  if (drawingState.shapes.length > 0) {
+    // Generate a clean PNG with white background
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = canvas.width;
+    exportCanvas.height = canvas.height;
+    const ex = exportCanvas.getContext('2d');
+    ex.fillStyle = 'white';
+    ex.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+    ex.drawImage(canvas, 0, 0);
+    q.diagramData = exportCanvas.toDataURL('image/png');
+  } else {
+    q.diagramData = null;
+  }
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+window.addEventListener('beforeunload', e => {
+  if (state.screen === 'question' || state.screen === 'review') {
+    e.preventDefault();
+    e.returnValue = 'Your assessment is in progress. Leaving will lose your answers.';
+  }
+});
+
+loadBank();
+</script>
+
+</body>
+</html>

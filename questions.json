@@ -1,0 +1,126 @@
+{
+  "config": {
+    "title": "ICT / Information Security Manager Assessment",
+    "subtitle": "Competency Evaluation Portal",
+    "totalTimeMinutes": 120,
+    "questionsPerSection": 10,
+    "minDiagramQuestions": 2,
+    "warnAtMinutesRemaining": 15
+  },
+  "sections": [
+    {
+      "id": "grc",
+      "name": "Governance, Risk & Compliance",
+      "description": "Policy, frameworks, regulatory alignment, risk management",
+      "questions": [
+        { "id": "grc-001", "text": "Describe the differences between ISO/IEC 27001:2022 and NIST Cybersecurity Framework 2.0. When would you choose one over the other for a multi-country hospitality group?", "requiresDiagram": false },
+        { "id": "grc-002", "text": "Walk us through how you would conduct a Statement of Applicability (SoA) review for an organisation pursuing ISO 27001 certification. What are the most common pitfalls?", "requiresDiagram": false },
+        { "id": "grc-003", "text": "Draft a high-level information security governance structure for a 1,500-employee organisation operating in 5 countries. Show committees, reporting lines, and accountability for security decisions.", "requiresDiagram": true },
+        { "id": "grc-004", "text": "Explain how you would build a risk register from scratch, including risk scoring methodology, treatment options, and residual risk acceptance workflow.", "requiresDiagram": false },
+        { "id": "grc-005", "text": "Map the relationship between data classification, data handling controls, retention schedules, and disposal procedures. Use a diagram to illustrate the end-to-end data lifecycle.", "requiresDiagram": true },
+        { "id": "grc-006", "text": "How do you ensure compliance with the Kenya Data Protection Act 2019 when processing guest data that flows between hotels in Kenya, Tanzania, Uganda, and the EU? Address cross-border transfer, lawful basis, and DPIA triggers.", "requiresDiagram": false },
+        { "id": "grc-007", "text": "Your CFO challenges the ROI of a $250,000 GRC platform investment. Construct a business case framework you would use to justify (or revise) the spend.", "requiresDiagram": false },
+        { "id": "grc-008", "text": "Describe a control mapping exercise: a single technical control (e.g., MFA enforcement) satisfying multiple frameworks (ISO 27001, PCI DSS, NIST CSF). How do you document and evidence this for auditors?", "requiresDiagram": false },
+        { "id": "grc-009", "text": "Diagram a third-party risk management lifecycle from vendor onboarding through offboarding, including the decision gates and the artefacts produced at each stage.", "requiresDiagram": true },
+        { "id": "grc-010", "text": "An internal audit finds 47 open ISO 27001 non-conformities, 12 classified as major. How do you triage, communicate to the board, and remediate within the 90-day window before re-audit?", "requiresDiagram": false },
+        { "id": "grc-011", "text": "Explain the practical difference between a policy, a standard, a procedure, and a guideline. Provide an example of each for the topic of access control.", "requiresDiagram": false },
+        { "id": "grc-012", "text": "Illustrate a RACI matrix for incident response across IT Operations, Information Security, Legal, Communications, and Executive Leadership for a ransomware event.", "requiresDiagram": true }
+      ]
+    },
+    {
+      "id": "netsec",
+      "name": "Network & Infrastructure Security",
+      "description": "Network architecture, segmentation, firewalls, perimeter and zero trust",
+      "questions": [
+        { "id": "net-001", "text": "Design a segmented network architecture for a hotel property with PMS (OPERA), POS (Simphony), guest Wi-Fi, corporate users, IoT devices (door locks, HVAC), and CCTV. Show VLANs, firewalls, and traffic flow restrictions.", "requiresDiagram": true },
+        { "id": "net-002", "text": "Compare traditional perimeter security with Zero Trust Network Access (ZTNA). What are the prerequisites an organisation must have in place before a meaningful ZTNA rollout?", "requiresDiagram": false },
+        { "id": "net-003", "text": "Diagram a site-to-site IPSec VPN topology between a head office (Nairobi) and four branch offices using SD-WAN with dual-ISP failover at each site. Include the routing and failover logic.", "requiresDiagram": true },
+        { "id": "net-004", "text": "Explain 802.1X port-based authentication. Walk through the EAP-TLS authentication flow between supplicant, authenticator, and RADIUS server. When would you choose PEAP-MSCHAPv2 instead?", "requiresDiagram": false },
+        { "id": "net-005", "text": "A site's internet connectivity fails intermittently. Walk through your structured troubleshooting approach, from physical layer to application layer.", "requiresDiagram": false },
+        { "id": "net-006", "text": "Draw the packet flow for an outbound HTTPS request from an internal workstation through: corporate proxy, NGFW with TLS inspection, SD-WAN, ISP, to a public web server. Annotate where each security control acts.", "requiresDiagram": true },
+        { "id": "net-007", "text": "Explain DNS security threats (cache poisoning, tunnelling, DGA-based C2). What architectural controls would you deploy to detect and prevent each?", "requiresDiagram": false },
+        { "id": "net-008", "text": "Describe how a Web Application Firewall differs from a traditional firewall and from an API Gateway. When does each belong in the architecture?", "requiresDiagram": false },
+        { "id": "net-009", "text": "Diagram a DMZ architecture for hosting customer-facing applications, including reverse proxy, WAF, application servers, and database tier with appropriate trust zones.", "requiresDiagram": true },
+        { "id": "net-010", "text": "What is the difference between IDS and IPS, and between signature-based and anomaly-based detection? Where in the network would you place each, and why?", "requiresDiagram": false },
+        { "id": "net-011", "text": "You inherit a flat /16 network with 4,000 endpoints, no VLAN segmentation, and a single firewall at the perimeter. Outline a 12-month segmentation programme with phased milestones and risk reduction at each phase.", "requiresDiagram": false },
+        { "id": "net-012", "text": "Explain the security implications of bringing branch internet breakout (local exit) versus backhauling all traffic to a central inspection point. When does each model make sense?", "requiresDiagram": false }
+      ]
+    },
+    {
+      "id": "iam",
+      "name": "Identity & Access Management",
+      "description": "Authentication, authorisation, privileged access, identity federation",
+      "questions": [
+        { "id": "iam-001", "text": "Explain the difference between authentication, authorisation, and accounting. Where does each typically live in a modern identity architecture (e.g., Entra ID + a SaaS application)?", "requiresDiagram": false },
+        { "id": "iam-002", "text": "Diagram an SSO authentication flow using SAML 2.0 between Microsoft Entra ID (IdP) and a SaaS application (SP). Include all redirects, assertions, and the user's experience.", "requiresDiagram": true },
+        { "id": "iam-003", "text": "Compare OAuth 2.0, OpenID Connect, and SAML. Which is appropriate for: (a) a mobile app calling an API, (b) a web portal SSO, (c) a B2B federation?", "requiresDiagram": false },
+        { "id": "iam-004", "text": "Design a Privileged Access Management (PAM) architecture covering: shared admin accounts, break-glass procedures, just-in-time elevation, session recording. Show the components and data flows.", "requiresDiagram": true },
+        { "id": "iam-005", "text": "Explain Role-Based Access Control vs Attribute-Based Access Control. Provide a scenario where ABAC outperforms RBAC and justify your reasoning.", "requiresDiagram": false },
+        { "id": "iam-006", "text": "Walk us through a complete joiner-mover-leaver process for an organisation with Microsoft 365, an on-prem AD, and 15 SaaS applications. Where are the high-risk gaps and how do you close them?", "requiresDiagram": false },
+        { "id": "iam-007", "text": "Diagram a phishing-resistant authentication architecture using FIDO2/WebAuthn, including the registration ceremony and subsequent authentication ceremony.", "requiresDiagram": true },
+        { "id": "iam-008", "text": "What is the difference between hybrid identity (AD Connect) and cloud-only identity? Discuss password hash sync vs pass-through authentication vs federation.", "requiresDiagram": false },
+        { "id": "iam-009", "text": "A user reports they cannot access a SharePoint site that their peer can access. Walk through your structured diagnosis using the principle of least privilege as your lens.", "requiresDiagram": false },
+        { "id": "iam-010", "text": "Map an access certification (recertification) campaign workflow: trigger, reviewer assignment, decision capture, revocation, evidence retention. Show roles and timelines.", "requiresDiagram": true },
+        { "id": "iam-011", "text": "Explain conditional access. Design a policy set covering: device compliance, location, sign-in risk, user risk, and application sensitivity. How do you avoid lockout?", "requiresDiagram": false },
+        { "id": "iam-012", "text": "What are service principals, managed identities, and service accounts? How do you govern them, given they often outnumber human identities by 10:1?", "requiresDiagram": false }
+      ]
+    },
+    {
+      "id": "ir",
+      "name": "Incident Response & Forensics",
+      "description": "Detection, response, recovery, threat intelligence",
+      "questions": [
+        { "id": "ir-001", "text": "Walk us through the NIST 800-61 incident response lifecycle. At each phase, what artefacts do you produce and who are the decision makers?", "requiresDiagram": false },
+        { "id": "ir-002", "text": "Diagram an incident escalation flow from detection (SIEM alert) through containment, eradication, recovery, and post-incident review. Show the decision gates and roles involved.", "requiresDiagram": true },
+        { "id": "ir-003", "text": "It's 02:30 on a Saturday. Your SIEM fires a critical alert: domain admin account just logged in from an unfamiliar IP and executed PsExec across 23 hosts. What are your first 30 minutes?", "requiresDiagram": false },
+        { "id": "ir-004", "text": "Explain the difference between containment, eradication, and recovery. Give a concrete example of each for a ransomware incident.", "requiresDiagram": false },
+        { "id": "ir-005", "text": "Map the MITRE ATT&CK kill chain phases against detective and preventive controls you would deploy at each phase. Use a diagram or matrix.", "requiresDiagram": true },
+        { "id": "ir-006", "text": "Describe a tabletop exercise you would run for executive leadership simulating a ransomware event. What objectives, what scenario injects, and what decisions are you testing?", "requiresDiagram": false },
+        { "id": "ir-007", "text": "What is the chain of custody and why does it matter in digital forensics? Walk through a chain-of-custody scenario for a suspected insider data theft case.", "requiresDiagram": false },
+        { "id": "ir-008", "text": "Compare EDR, XDR, and traditional antivirus. What detection capabilities does each provide, and what's the operational cost of each?", "requiresDiagram": false },
+        { "id": "ir-009", "text": "Diagram a SOC architecture showing data sources (firewall, endpoint, identity, application), the SIEM/XDR core, the SOAR layer, and analyst tiers (L1, L2, L3).", "requiresDiagram": true },
+        { "id": "ir-010", "text": "A breach is confirmed. The Kenya Data Protection Act requires notification within 72 hours. Walk us through your notification workflow, the regulator engagement, and the customer communication strategy.", "requiresDiagram": false },
+        { "id": "ir-011", "text": "What threat intelligence sources do you trust, and how do you operationalise them? Distinguish strategic, tactical, operational, and technical TI.", "requiresDiagram": false },
+        { "id": "ir-012", "text": "Diagram the relationship between MTTD, MTTR, dwell time, and the business impact curve of an incident. Use the diagram to explain why detection speed matters more than prevention saturation.", "requiresDiagram": true }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud, Application & Data Security",
+      "description": "Cloud security architecture, DevSecOps, data protection, cryptography",
+      "questions": [
+        { "id": "cld-001", "text": "Explain the Shared Responsibility Model for IaaS, PaaS, and SaaS. Use Microsoft 365 and Azure as concrete examples of the boundary lines.", "requiresDiagram": false },
+        { "id": "cld-002", "text": "Diagram a secure landing zone for Azure (or AWS) covering: network topology, identity, logging, policy guardrails, and secrets management.", "requiresDiagram": true },
+        { "id": "cld-003", "text": "What are the OWASP Top 10 (latest version)? Pick three and describe both the attack and the architectural mitigation.", "requiresDiagram": false },
+        { "id": "cld-004", "text": "Walk through a CI/CD pipeline with security gates: SAST, SCA, secret scanning, container scanning, DAST, IaC scanning. Where do they sit and what's the policy on findings?", "requiresDiagram": true },
+        { "id": "cld-005", "text": "Explain symmetric vs asymmetric cryptography. Where does each belong in a TLS 1.3 handshake?", "requiresDiagram": false },
+        { "id": "cld-006", "text": "Diagram a customer data flow for a guest making a booking: from website, through booking engine, payment processor (PCI scope), CRM, and analytics. Annotate the data classification, encryption state, and PCI/DPA scope at each hop.", "requiresDiagram": true },
+        { "id": "cld-007", "text": "What is Key Management at scale? Compare cloud-native KMS, on-prem HSM, and BYOK. When is each appropriate?", "requiresDiagram": false },
+        { "id": "cld-008", "text": "Explain the difference between tokenisation, encryption, masking, and hashing. Give a use case for each in a payment-processing context.", "requiresDiagram": false },
+        { "id": "cld-009", "text": "Design a Data Loss Prevention strategy across endpoint, email, network, and cloud (Microsoft Purview or equivalent). What's your detection logic and your response workflow?", "requiresDiagram": false },
+        { "id": "cld-010", "text": "Diagram a microservices architecture with service mesh, showing where mTLS, authorisation policies, rate limiting, and observability sit.", "requiresDiagram": true },
+        { "id": "cld-011", "text": "How do you secure Infrastructure as Code (Terraform/Bicep)? Discuss state file protection, drift detection, policy-as-code, and the deployment principal.", "requiresDiagram": false },
+        { "id": "cld-012", "text": "Quantum computing and post-quantum cryptography: what should an ICT manager be doing today in preparation? Be specific about inventory, crypto-agility, and timeline.", "requiresDiagram": false }
+      ]
+    },
+    {
+      "id": "strategy",
+      "name": "ICT Strategy, Architecture & Leadership",
+      "description": "Enterprise architecture, strategy, vendor management, team leadership",
+      "questions": [
+        { "id": "str-001", "text": "Describe your approach to building an ICT strategy aligned with a 5-year business plan. What inputs do you need from the business, and what deliverables do you produce?", "requiresDiagram": false },
+        { "id": "str-002", "text": "Diagram an enterprise architecture using TOGAF's four domains: Business, Data, Application, Technology. Use a hotel group's operations as the example.", "requiresDiagram": true },
+        { "id": "str-003", "text": "You have a $1.2M annual ICT capex budget. Walk through how you prioritise: keep-the-lights-on vs grow-the-business vs transform-the-business. What's your decision framework?", "requiresDiagram": false },
+        { "id": "str-004", "text": "Diagram an integration architecture showing PMS, POS, CRM, loyalty, accounting, and analytics platforms. Where do you put an integration platform/ESB, and why?", "requiresDiagram": true },
+        { "id": "str-005", "text": "How do you measure the performance of an ICT department? Define 5 KPIs, the data sources, the targets, and the cadence of review.", "requiresDiagram": false },
+        { "id": "str-006", "text": "A senior engineer announces they're leaving in 30 days. They are the only person with deep knowledge of your core ERP integration. What do you do in the next 30 days and what does it tell you about your team design?", "requiresDiagram": false },
+        { "id": "str-007", "text": "Diagram your decision framework for build vs buy vs SaaS for a new system. Show the criteria, the weighting, and the decision path.", "requiresDiagram": true },
+        { "id": "str-008", "text": "Describe how you would lead a digital transformation programme that the workforce is anxious about. What is your change management approach, your stakeholder engagement plan, and your success metrics?", "requiresDiagram": false },
+        { "id": "str-009", "text": "Your CEO returns from a conference convinced you must 'adopt AI now'. Walk us through how you would translate that directive into a credible, business-aligned programme.", "requiresDiagram": false },
+        { "id": "str-010", "text": "Diagram an ICT operating model showing demand management, project delivery, run/operate, vendor management, and architecture governance functions. Show their interactions.", "requiresDiagram": true },
+        { "id": "str-011", "text": "How do you negotiate with a vendor whose product is critical to operations and who has just announced a 40% price increase at renewal? What are your levers, and what is your BATNA?", "requiresDiagram": false },
+        { "id": "str-012", "text": "Tell us about a major ICT decision you regretted. What was the decision, what was the consequence, and what did you institutionalise as a result so it doesn't happen again?", "requiresDiagram": false }
+      ]
+    }
+  ]
+}

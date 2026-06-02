@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assessment Viewer · Hiring Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1628; --cream: #f7f2e9; --paper: #fbf8f1;
+    --amber: #c89b3c; --moss: #5a6e3d; --rust: #b8553a;
+    --muted: #8a8578; --line: #d9d2c1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Manrope', sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.65rem; margin: 2.5rem 0 1rem; color: var(--amber); padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+
+  .topbar {
+    background: var(--ink); color: var(--cream); padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { font-family: 'Fraunces', serif; font-size: 1.15rem; }
+  .brand small { display: block; font-family: 'Manrope', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); margin-top: 0.15rem; }
+  .topbar-actions { display: flex; gap: 0.5rem; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+
+  .dropzone {
+    margin: 4rem auto;
+    max-width: 600px;
+    padding: 4rem 2rem;
+    border: 2px dashed var(--line);
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--amber); background: var(--cream); }
+  .dropzone .icon { font-size: 3rem; color: var(--muted); }
+  .dropzone h2 { color: var(--ink); margin: 1rem 0 0.5rem; border-bottom: none; padding-bottom: 0; }
+  .dropzone p { color: var(--muted); }
+  .dropzone input { display: none; }
+
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  .meta-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 2rem;
+    margin: 2rem 0;
+    border-radius: 2px;
+    border-left: 4px solid var(--amber);
+  }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+  .meta-grid > div .lbl { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .meta-grid > div .val { font-family: 'Fraunces', serif; font-size: 1.15rem; margin-top: 0.25rem; }
+
+  .q-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1.5rem 1.75rem;
+    margin: 1.25rem 0;
+    border-radius: 2px;
+    page-break-inside: avoid;
+  }
+  .q-id { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .q-text { font-family: 'Fraunces', serif; font-size: 1.15rem; margin: 0.5rem 0 1.25rem; color: var(--ink); line-height: 1.45; }
+  .badge { display: inline-block; background: var(--amber); color: var(--ink); padding: 2px 8px; font-size: 0.7rem; font-weight: 600; border-radius: 2px; letter-spacing: 0.05em; margin-left: 0.5rem; }
+  .badge.empty { background: var(--rust); color: white; }
+  .answer { background: var(--paper); padding: 1rem 1.25rem; border-left: 3px solid var(--moss); white-space: pre-wrap; font-size: 0.95rem; }
+  .answer.empty { color: var(--muted); font-style: italic; border-left-color: var(--rust); }
+  .diagram { margin-top: 1rem; }
+  .diagram img { max-width: 100%; border: 1px solid var(--line); display: block; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem; background: var(--ink); color: var(--cream); border: 1px solid var(--ink); font-family: 'Manrope', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; border-radius: 2px; text-decoration: none; }
+  .btn:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(247,242,233,0.2); }
+  .btn-ghost:hover { background: var(--cream); color: var(--ink); }
+
+  .section-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0; }
+  .section-tab { padding: 0.5rem 1rem; background: white; border: 1px solid var(--line); cursor: pointer; font-size: 0.85rem; border-radius: 2px; font-family: 'Manrope', sans-serif; color: var(--ink); }
+  .section-tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  .error { color: var(--rust); padding: 1rem; background: white; border-left: 3px solid var(--rust); margin: 2rem 0; }
+
+  @media print {
+    .topbar, .section-tabs, .dropzone, .no-print { display: none !important; }
+    body { background: white; }
+    .q-card, .meta-card { border: none; box-shadow: none; padding: 0.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    Assessment Viewer
+    <small>Hiring Panel · Internal</small>
+  </div>
+  <div class="topbar-actions" id="topbar-actions"></div>
+</header>
+
+<div class="container" id="container">
+  <div class="dropzone" id="dropzone">
+    <input type="file" id="file-input" accept=".json,application/json" />
+    <div class="icon">↓</div>
+    <h2>Open submission</h2>
+    <p>Drop a candidate's <code>.json</code> file here, or click to choose.</p>
+    <p style="margin-top: 1rem; font-size: 0.85rem;">Files never leave your browser — viewing is fully local.</p>
+  </div>
+</div>
+
+<script>
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('file-input');
+
+dropzone.onclick = () => fileInput.click();
+fileInput.onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); };
+
+['dragover', 'dragenter'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('drag'); }));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.schema !== 'ictis-assessment-v1') throw new Error('Unrecognised file format.');
+      renderSubmission(data);
+    } catch (err) {
+      document.getElementById('container').innerHTML = `<div class="error"><strong>Could not load file:</strong> ${err.message}</div>`;
+    }
+  };
+  reader.readAsText(file);
+}
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderSubmission(data) {
+  const dur = Math.round((new Date(data.endTime) - new Date(data.startTime)) / 60000);
+  const totalQ = data.sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const answered = data.sections.reduce((sum, s) => sum + s.questions.filter(q => (q.textAnswer && q.textAnswer.trim()) || q.diagramData).length, 0);
+
+  const tabs = data.sections.map((s, i) =>
+    `<button class="section-tab" data-idx="${i}">${i + 1}. ${escapeHtml(s.name)}</button>`
+  ).join('');
+
+  const sectionsHtml = data.sections.map((s, si) => {
+    const qs = s.questions.map((q, qi) => {
+      const hasText = q.textAnswer && q.textAnswer.trim();
+      const hasDiag = !!q.diagramData;
+      const empty = !hasText && !hasDiag;
+
+      return `
+        <article class="q-card">
+          <div class="q-id">Q${si + 1}.${qi + 1} · ${q.id}${q.requiresDiagram ? '<span class="badge">Diagram</span>' : ''}${empty ? '<span class="badge empty">Not answered</span>' : ''}</div>
+          <p class="q-text">${escapeHtml(q.text)}</p>
+          ${hasText
+            ? `<div class="answer">${escapeHtml(q.textAnswer)}</div>`
+            : (q.requiresDiagram ? '' : `<div class="answer empty">No written response provided.</div>`)
+          }
+          ${hasDiag
+            ? `<div class="diagram"><img src="${q.diagramData}" alt="Diagram for ${q.id}" /></div>`
+            : (q.requiresDiagram ? `<div class="answer empty">No diagram submitted.</div>` : '')
+          }
+        </article>
+      `;
+    }).join('');
+    return `<section id="section-${si}"><h2>${si + 1}. ${escapeHtml(s.name)}</h2>${qs}</section>`;
+  }).join('');
+
+  document.getElementById('container').innerHTML = `
+    <div class="eyebrow">Submission received</div>
+    <h1>${escapeHtml(data.candidate.name)}</h1>
+
+    <div class="meta-card">
+      <div class="meta-grid">
+        <div><div class="lbl">Email</div><div class="val">${escapeHtml(data.candidate.email)}</div></div>
+        <div><div class="lbl">Position</div><div class="val">${escapeHtml(data.candidate.role || '—')}</div></div>
+        <div><div class="lbl">Duration</div><div class="val">${dur} min${data.timedOut ? ' (timed out)' : ''}</div></div>
+        <div><div class="lbl">Completed</div><div class="val">${answered}/${totalQ}</div></div>
+        <div><div class="lbl">Submitted</div><div class="val">${new Date(data.endTime).toLocaleString()}</div></div>
+      </div>
+    </div>
+
+    <div class="section-tabs no-print">${tabs}</div>
+
+    ${sectionsHtml}
+  `;
+
+  document.getElementById('topbar-actions').innerHTML = `
+    <button class="btn btn-ghost" onclick="window.print()">Print / Save as PDF</button>
+    <button class="btn btn-ghost" onclick="location.reload()">Open another</button>
+  `;
+
+  // Tab scrolling
+  document.querySelectorAll('.section-tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(`section-${tab.dataset.idx}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
+}
+</script>
+
+</body>
+</html>
